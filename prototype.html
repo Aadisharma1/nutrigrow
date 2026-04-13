@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriGrow AI — Smart Crop Recommendation</title>
+  <meta name="description" content="NutriGrow AI Smart Crop Recommendation Engine — AI-powered soil analysis and crop planning prototype.">
+  <link rel="stylesheet" href="prototype.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__logo">
+      <div class="sidebar__logo-icon"><span class="material-symbols-outlined">eco</span></div>
+      <span class="sidebar__logo-text">NutriGrow AI</span>
+    </div>
+
+    <nav class="sidebar__nav">
+      <div class="sidebar__section-title">Main</div>
+      <a class="sidebar__link active"><span class="material-symbols-outlined">dashboard</span> Dashboard</a>
+      <a class="sidebar__link"><span class="material-symbols-outlined">local_florist</span> Crop Engine</a>
+      <a class="sidebar__link"><span class="material-symbols-outlined">analytics</span> Analytics</a>
+
+      <div class="sidebar__section-title" style="margin-top:20px">Data</div>
+      <a class="sidebar__link"><span class="material-symbols-outlined">layers</span> Soil Database</a>
+      <a class="sidebar__link"><span class="material-symbols-outlined">water_drop</span> Water Index</a>
+      <a class="sidebar__link"><span class="material-symbols-outlined">nutrition</span> Nutrient Map</a>
+
+      <div class="sidebar__section-title" style="margin-top:20px">System</div>
+      <a class="sidebar__link"><span class="material-symbols-outlined">history</span> History</a>
+      <a class="sidebar__link"><span class="material-symbols-outlined">settings</span> Settings</a>
+    </nav>
+
+    <div class="sidebar__footer">
+      <div class="sidebar__footer-avatar">AS</div>
+      <div>
+        <div style="color:rgba(255,255,255,0.7);font-weight:600;font-size:0.78rem">Aadi Sharma</div>
+        <div style="font-size:0.65rem">Researcher</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ── -->
+  <main class="main">
+
+    <!-- Header -->
+    <div class="main__header">
+      <div>
+        <h1 class="main__title">Smart Crop Recommendation</h1>
+        <p class="main__subtitle">AI-powered analysis engine · Rule-based ML scoring</p>
+      </div>
+      <div style="display:flex;gap:8px">
+        <span class="badge badge--green"><span class="material-symbols-outlined" style="font-size:14px">circle</span> Model Active</span>
+        <span class="badge badge--blue"><span class="material-symbols-outlined" style="font-size:14px">database</span> 18 Crops Loaded</span>
+      </div>
+    </div>
+
+    <!-- Input Card -->
+    <div class="card" style="margin-bottom:28px">
+      <div class="card__header">
+        <div class="card__title" style="display:flex;align-items:center;gap:8px">
+          <span class="material-symbols-outlined" style="font-size:20px;color:var(--green-500)">tune</span>
+          Input Parameters
+        </div>
+        <span class="badge badge--green">Step 1</span>
+      </div>
+
+      <div class="form-grid" id="inputForm">
+        <!-- Location -->
+        <div class="form-group">
+          <label class="form-label"><span class="material-symbols-outlined">location_on</span> Location</label>
+          <input type="text" class="form-input" id="inputLocation" placeholder="e.g. Maharashtra, Punjab..." value="Karnataka">
+        </div>
+
+        <!-- Soil Type -->
+        <div class="form-group">
+          <label class="form-label"><span class="material-symbols-outlined">layers</span> Soil Type</label>
+          <select class="form-select" id="inputSoil">
+            <option value="sandy">Sandy</option>
+            <option value="clay">Clay</option>
+            <option value="loamy" selected>Loamy</option>
+          </select>
+        </div>
+
+        <!-- Water Availability -->
+        <div class="form-group">
+          <label class="form-label"><span class="material-symbols-outlined">water_drop</span> Water Availability</label>
+          <select class="form-select" id="inputWater">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <!-- Season -->
+        <div class="form-group">
+          <label class="form-label"><span class="material-symbols-outlined">calendar_month</span> Season</label>
+          <select class="form-select" id="inputSeason">
+            <option value="kharif">Kharif (Monsoon)</option>
+            <option value="rabi" selected>Rabi (Winter)</option>
+          </select>
+        </div>
+
+        <!-- Nutrient Deficiency -->
+        <div class="form-group form-group--full">
+          <label class="form-label"><span class="material-symbols-outlined">science</span> Target Nutrient Deficiency</label>
+          <div class="checkbox-group" id="nutrientGroup">
+            <label class="checkbox-item checked" data-value="iron">
+              <input type="checkbox" checked>
+              <span class="material-symbols-outlined">water_drop</span> Iron
+            </label>
+            <label class="checkbox-item" data-value="protein">
+              <input type="checkbox">
+              <span class="material-symbols-outlined">egg</span> Protein
+            </label>
+            <label class="checkbox-item" data-value="vitaminA">
+              <input type="checkbox">
+              <span class="material-symbols-outlined">local_pharmacy</span> Vitamin A
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-group form-group--full">
+          <button class="btn-primary" id="btnGenerate">
+            <span class="material-symbols-outlined">neurology</span>
+            Generate Recommendation
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row (hidden until results) -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-mini">
+        <div class="stat-mini__value" id="statCrops">0</div>
+        <div class="stat-mini__label">Crops Analyzed</div>
+        <div class="stat-mini__change stat-mini__change--up"><span class="material-symbols-outlined">trending_up</span> Full database</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-mini__value" id="statTopScore">0</div>
+        <div class="stat-mini__label">Top Match Score</div>
+        <div class="stat-mini__change stat-mini__change--up"><span class="material-symbols-outlined">trending_up</span> High confidence</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-mini__value" id="statYield">0</div>
+        <div class="stat-mini__label">Est. Yield (t/ha)</div>
+        <div class="stat-mini__change stat-mini__change--up"><span class="material-symbols-outlined">trending_up</span> vs baseline</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-mini__value" id="statDemand">—</div>
+        <div class="stat-mini__label">Market Demand</div>
+        <div class="stat-mini__change stat-mini__change--up"><span class="material-symbols-outlined">trending_up</span> Current season</div>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <div class="results" id="resultsSection">
+
+      <!-- Section Header -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="material-symbols-outlined" style="color:var(--green-500)">local_florist</span>
+          <span style="font-weight:700;font-size:0.95rem">Top 3 Recommendations</span>
+        </div>
+        <span class="badge badge--green">Scored &amp; Ranked</span>
+      </div>
+
+      <!-- Crop Cards -->
+      <div class="results__grid" id="cropCards"></div>
+
+      <!-- Charts -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px">
+        <span class="material-symbols-outlined" style="color:var(--green-500)">insights</span>
+        <span style="font-weight:700;font-size:0.95rem">Analytics &amp; Insights</span>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-card__title">
+            <span class="material-symbols-outlined">bar_chart</span>
+            Crop Match Scores
+          </div>
+          <canvas id="chartScores" class="chart-canvas"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card__title">
+            <span class="material-symbols-outlined">show_chart</span>
+            Yield Prediction Comparison
+          </div>
+          <canvas id="chartYield" class="chart-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+<!-- Loading Overlay -->
+<div class="loader-overlay" id="loader">
+  <div class="loader-spinner"></div>
+  <div class="loader-text" id="loaderText">Analyzing soil data...</div>
+  <div class="loader-sub">Running ML scoring model</div>
+</div>
+
+<script src="prototype.js"></script>
+</body>
+</html>

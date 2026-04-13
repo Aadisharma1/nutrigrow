@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="NutriGrow AI — Transforming nutrition and agriculture through AI-powered soil analysis, crop planning, and nutritional insights.">
+  <title>NutriGrow AI — Transforming Nutrition &amp; Agriculture</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+
+<body>
+
+  <div class="presentation" id="presentation">
+
+    <!-- ========== SLIDE 01 — HERO ========== -->
+    <section class="slide active" data-slide="0">
+      <div class="slide__inner">
+        <div class="hero-layout">
+          <div class="hero-left">
+            <div class="label ani" data-delay="0">
+              <span class="material-symbols-outlined">auto_awesome</span>
+              Editorial Intelligence
+            </div>
+            <h1 class="t-display ani" data-delay="150">NutriGrow AI</h1>
+            <p class="hero-subtitle ani" data-delay="300">
+              Transforming Nutrition and Agriculture through AI-powered soil intelligence and editorial data science.
+            </p>
+            <div class="hero-stats ani" data-delay="450">
+              <div class="stat-card">
+                <div class="stat-card__value counter" data-target="24.8" data-prefix="+" data-suffix="%">+0%</div>
+                <div class="stat-card__label">Yield Growth</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card__value t-blue" style="font-size:1.4rem">Optimal</div>
+                <div class="stat-card__label">Soil Health</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card__value counter" data-target="98" data-suffix="%">0%</div>
+                <div class="stat-card__label">Accuracy</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="hero-illustration ani" data-delay="200" data-anim="scale">
+              <div class="hero-illustration__main">
+                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="200" cy="340" rx="160" ry="25" fill="#d4e8d0" opacity="0.6" />
+                  <path d="M200 340 L200 180" stroke="#4a7c59" stroke-width="4" stroke-linecap="round" />
+                  <path d="M200 260 Q160 230 170 200" stroke="#6fa67a" stroke-width="3" fill="none"
+                    stroke-linecap="round" />
+                  <path d="M200 260 Q240 230 230 200" stroke="#6fa67a" stroke-width="3" fill="none"
+                    stroke-linecap="round" />
+                  <path d="M200 220 Q155 190 165 160" stroke="#4a7c59" stroke-width="3" fill="none"
+                    stroke-linecap="round" />
+                  <path d="M200 220 Q245 190 235 160" stroke="#4a7c59" stroke-width="3" fill="none"
+                    stroke-linecap="round" />
+                  <ellipse cx="170" cy="195" rx="22" ry="14" fill="#d4e8d0" opacity="0.7"
+                    transform="rotate(-20 170 195)" />
+                  <ellipse cx="230" cy="195" rx="22" ry="14" fill="#d4e8d0" opacity="0.7"
+                    transform="rotate(20 230 195)" />
+                  <ellipse cx="165" cy="155" rx="20" ry="12" fill="#e8f5e4" opacity="0.8"
+                    transform="rotate(-25 165 155)" />
+                  <ellipse cx="235" cy="155" rx="20" ry="12" fill="#e8f5e4" opacity="0.8"
+                    transform="rotate(25 235 155)" />
+                  <circle cx="320" cy="70" r="28" fill="#f0e4ce" opacity="0.8" />
+                  <circle cx="320" cy="70" r="18" fill="#c9a96e" opacity="0.4" />
+                  <circle cx="200" cy="120" r="36" fill="none" stroke="#5b8fa8" stroke-width="2" stroke-dasharray="6 4"
+                    opacity="0.5" />
+                  <circle cx="200" cy="120" r="20" fill="#dceef4" opacity="0.6" />
+                  <text x="200" y="126" text-anchor="middle" font-family="Inter" font-size="14" font-weight="700"
+                    fill="#5b8fa8">AI</text>
+                  <circle cx="100" cy="280" r="5" fill="#5b8fa8" opacity="0.4" />
+                  <circle cx="120" cy="260" r="4" fill="#4a7c59" opacity="0.3" />
+                  <circle cx="300" cy="270" r="5" fill="#8b6f47" opacity="0.3" />
+                  <circle cx="280" cy="290" r="4" fill="#5b8fa8" opacity="0.4" />
+                  <circle cx="140" cy="345" r="3" fill="#8b6f47" opacity="0.25" />
+                  <circle cx="180" cy="350" r="2" fill="#8b6f47" opacity="0.2" />
+                  <circle cx="220" cy="348" r="3" fill="#8b6f47" opacity="0.25" />
+                  <circle cx="260" cy="345" r="2" fill="#8b6f47" opacity="0.2" />
+                </svg>
+              </div>
+              <div class="hero-illustration__float hero-illustration__float--1">
+                <span class="material-symbols-outlined" style="font-size:18px;color:var(--green)">eco</span>
+                Soil Healthy
+              </div>
+              <div class="hero-illustration__float hero-illustration__float--2">
+                <span class="material-symbols-outlined" style="font-size:18px;color:var(--blue)">psychology</span>
+                AI Active
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 02 — PROBLEM ========== -->
+    <section class="slide" data-slide="1">
+      <div class="slide__inner">
+        <div class="label ani" data-delay="0">
+          <span class="material-symbols-outlined">warning</span>
+          The Challenge
+        </div>
+        <h2 class="t-headline ani" data-delay="100" style="max-width:600px">The Disconnected Reality</h2>
+        <div class="problem-layout" style="margin-top:40px">
+          <div class="problem-visual ani" data-delay="200" data-anim="left">
+            <div class="problem-node problem-node--1">
+              <span class="material-symbols-outlined" style="color:var(--blue)">phone_iphone</span>
+              Nutrition Apps
+            </div>
+            <div class="problem-node problem-node--2">
+              <span class="material-symbols-outlined" style="color:var(--green)">agriculture</span>
+              Farmers
+            </div>
+            <div class="problem-node problem-node--3">
+              <span class="material-symbols-outlined" style="color:var(--brown)">account_balance</span>
+              Government
+            </div>
+            <div class="problem-break">
+              <div class="problem-break__icon">
+                <span class="material-symbols-outlined">link_off</span>
+              </div>
+            </div>
+            <div class="problem-line problem-line--1"></div>
+            <div class="problem-line problem-line--2"></div>
+            <div class="problem-line problem-line--3"></div>
+          </div>
+          <div class="problem-points">
+            <div class="problem-point ani" data-delay="300">
+              <div class="icon-circle icon-circle--blue"><span class="material-symbols-outlined">restaurant</span></div>
+              <div class="problem-point__text">
+                <h3>Nutrition apps track diets</h3>
+                <p>Blind to the nutrient density of the actual soil the food came from.</p>
+              </div>
+            </div>
+            <div class="problem-point ani" data-delay="400">
+              <div class="icon-circle icon-circle--green"><span class="material-symbols-outlined">agriculture</span>
+              </div>
+              <div class="problem-point__text">
+                <h3>Farmers rely on tradition</h3>
+                <p>No real-time feedback loops from the consumer market's nutritional needs.</p>
+              </div>
+            </div>
+            <div class="problem-point ani" data-delay="500">
+              <div class="icon-circle icon-circle--brown"><span class="material-symbols-outlined">account_balance</span>
+              </div>
+              <div class="problem-point__text">
+                <h3>Government runs surveys</h3>
+                <p>Static, delayed datasets that miss dynamic agro-ecosystem shifts.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 03 — HIDDEN HUNGER ========== -->
+    <section class="slide" data-slide="2">
+      <div class="slide__inner">
+        <div class="hunger-layout">
+          <div class="label ani" data-delay="0">
+            <span class="material-symbols-outlined">visibility_off</span>
+            The Hidden Paradox
+          </div>
+          <h2 class="t-headline ani" data-delay="100">The Hidden Hunger Paradox</h2>
+          <p class="t-body ani" data-delay="200" style="max-width:600px;margin:12px auto 0">
+            Calories are abundant. Essential micronutrients are vanishing.
+          </p>
+          <div class="hunger-visual">
+            <div class="hunger-keyword hunger-keyword--iron ani" data-delay="300">
+              <span class="material-symbols-outlined" style="font-size:20px">water_drop</span>
+              Iron ↓15%
+            </div>
+            <div class="hunger-keyword hunger-keyword--protein ani" data-delay="400">
+              <span class="material-symbols-outlined" style="font-size:20px">egg</span>
+              Protein ↓40%
+            </div>
+            <div class="hunger-keyword hunger-keyword--vitamins ani" data-delay="500">
+              <span class="material-symbols-outlined" style="font-size:20px">local_pharmacy</span>
+              Vitamins Declining
+            </div>
+          </div>
+          <div class="hunger-stats">
+            <div class="hunger-stat ani" data-delay="400">
+              <div class="hunger-stat__value counter" data-target="40" data-suffix="%">0%</div>
+              <div class="hunger-stat__title">Protein Loss</div>
+              <p class="hunger-stat__desc">Decline in amino acids in cereal grains over 50 years</p>
+            </div>
+            <div class="hunger-stat ani" data-delay="500">
+              <div class="hunger-stat__value counter" data-target="2.1" data-suffix="B">0B</div>
+              <div class="hunger-stat__title">People Affected</div>
+              <p class="hunger-stat__desc">Suffering from micronutrient deficiencies worldwide</p>
+            </div>
+            <div class="hunger-stat ani" data-delay="600">
+              <div class="hunger-stat__value">~<span class="counter" data-target="15" data-suffix="%">0%</span></div>
+              <div class="hunger-stat__title">Iron Drop</div>
+              <p class="hunger-stat__desc">Decrease in commercial vs. heritage vegetable varieties</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 04 — SOLUTION ========== -->
+    <section class="slide" data-slide="3">
+      <div class="slide__inner" style="text-align:center">
+        <div class="label ani" data-delay="0">
+          <span class="material-symbols-outlined">lightbulb</span>
+          Our Answer
+        </div>
+        <h2 class="t-headline ani" data-delay="100">The Solution: NutriGrow AI</h2>
+        <p class="t-body ani" data-delay="200" style="max-width:550px;margin:12px auto 0">
+          Bridging ancestral farming wisdom with modern data science.
+        </p>
+        <div class="solution-cards">
+          <div class="solution-card ani" data-delay="300">
+            <div class="icon-circle icon-circle--green icon-circle--lg"><span
+                class="material-symbols-outlined">science</span></div>
+            <h3>Nutrition Data</h3>
+            <p>Real-time molecular soil analysis mapping nitrogen, phosphorus &amp; moisture with 98% accuracy.</p>
+          </div>
+          <div class="solution-card ani" data-delay="420">
+            <div class="icon-circle icon-circle--blue icon-circle--lg"><span
+                class="material-symbols-outlined">calendar_month</span></div>
+            <h3>Crop Planning</h3>
+            <p>Algorithmic rotation schedules to regenerate soil health and maximize annual yield.</p>
+          </div>
+          <div class="solution-card ani" data-delay="540">
+            <div class="icon-circle icon-circle--brown icon-circle--lg"><span
+                class="material-symbols-outlined">psychology</span></div>
+            <h3>AI Predictions</h3>
+            <p>Deep-learning models forecasting harvest windows from micro-climate &amp; global trend data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 05 — HOW IT WORKS ========== -->
+    <section class="slide" data-slide="4">
+      <div class="slide__inner" style="text-align:center">
+        <div class="label ani" data-delay="0">
+          <span class="material-symbols-outlined">account_tree</span>
+          The Process
+        </div>
+        <h2 class="t-headline ani" data-delay="100">How It Works</h2>
+        <p class="t-body ani" data-delay="200" style="max-width:500px;margin:12px auto 0">
+          From soil to impact in four intelligent steps.
+        </p>
+        <div class="flow">
+          <div class="flow-step ani" data-delay="300">
+            <span class="material-symbols-outlined">sensors</span>
+            <div class="flow-step__label">Data Collection</div>
+            <div class="flow-step__sub">IoT sensors &amp; satellite imaging</div>
+          </div>
+          <div class="flow-arrow ani" data-delay="350"><span class="material-symbols-outlined">arrow_forward</span>
+          </div>
+          <div class="flow-step ani" data-delay="400">
+            <span class="material-symbols-outlined">neurology</span>
+            <div class="flow-step__label">AI Analysis</div>
+            <div class="flow-step__sub">Neural network processing</div>
+          </div>
+          <div class="flow-arrow ani" data-delay="450"><span class="material-symbols-outlined">arrow_forward</span>
+          </div>
+          <div class="flow-step ani" data-delay="500">
+            <span class="material-symbols-outlined">local_florist</span>
+            <div class="flow-step__label">Recommendation</div>
+            <div class="flow-step__sub">Smart crop matching</div>
+          </div>
+          <div class="flow-arrow ani" data-delay="550"><span class="material-symbols-outlined">arrow_forward</span>
+          </div>
+          <div class="flow-step ani" data-delay="600">
+            <span class="material-symbols-outlined">trending_up</span>
+            <div class="flow-step__label">Impact</div>
+            <div class="flow-step__sub">Health &amp; yield outcomes</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 06 — DESIGN THINKING ========== -->
+    <section class="slide" data-slide="5">
+      <div class="slide__inner" style="text-align:center">
+        <div class="label ani" data-delay="0">
+          <span class="material-symbols-outlined">design_services</span>
+          Methodology
+        </div>
+        <h2 class="t-headline ani" data-delay="100">Design Thinking Approach</h2>
+        <p class="t-body ani" data-delay="200" style="max-width:500px;margin:12px auto 0">
+          Human-centric evolution for agricultural intelligence.
+        </p>
+        <div class="dt-timeline">
+          <div class="dt-step ani" data-delay="300">
+            <div class="dt-step__dot"></div>
+            <div class="dt-step__card">
+              <span class="material-symbols-outlined">favorite</span>
+              <h4>Empathise</h4>
+              <p>Understanding farmer's intuition &amp; local soil heritage</p>
+            </div>
+          </div>
+          <div class="dt-step ani" data-delay="380">
+            <div class="dt-step__dot" style="background:var(--blue)"></div>
+            <div class="dt-step__card">
+              <span class="material-symbols-outlined" style="color:var(--blue)">target</span>
+              <h4>Define</h4>
+              <p>Synthesizing data into actionable problem statements</p>
+            </div>
+          </div>
+          <div class="dt-step ani" data-delay="460">
+            <div class="dt-step__dot" style="background:var(--brown)"></div>
+            <div class="dt-step__card">
+              <span class="material-symbols-outlined" style="color:var(--brown)">emoji_objects</span>
+              <h4>Ideate</h4>
+              <p>Generating diverse crop-rotation strategies</p>
+            </div>
+          </div>
+          <div class="dt-step ani" data-delay="540">
+            <div class="dt-step__dot"></div>
+            <div class="dt-step__card">
+              <span class="material-symbols-outlined">construction</span>
+              <h4>Prototype</h4>
+              <p>Building low-fidelity AI models for rapid testing</p>
+            </div>
+          </div>
+          <div class="dt-step ani" data-delay="620">
+            <div class="dt-step__dot" style="background:var(--blue)"></div>
+            <div class="dt-step__card">
+              <span class="material-symbols-outlined" style="color:var(--blue)">science</span>
+              <h4>Test</h4>
+              <p>Validating insights against real-world harvests</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 07 — WHY THIS MATTERS ========== -->
+    <section class="slide" data-slide="6">
+      <div class="slide__inner" style="text-align:center">
+        <div class="label ani" data-delay="0">
+          <span class="material-symbols-outlined">public</span>
+          Why This Matters
+        </div>
+        <h2 class="t-headline ani" data-delay="100">Before vs. After NutriGrow AI</h2>
+        <div class="why-layout ani" data-delay="250">
+          <div class="why-column why-before">
+            <div class="t-caption" style="text-align:center;margin-bottom:8px;color:var(--error-warm)">Before</div>
+            <div class="why-item"><span class="material-symbols-outlined">phone_iphone</span> Apps track macros only
+            </div>
+            <div class="why-item"><span class="material-symbols-outlined">agriculture</span> Farms lack consumer data
+            </div>
+            <div class="why-item"><span class="material-symbols-outlined">block</span> Zero cross-industry data flow
+            </div>
+          </div>
+          <div class="why-divider">
+            <div class="why-divider__arrow"><span class="material-symbols-outlined">arrow_forward</span></div>
+            <div class="why-divider__label">NutriGrow</div>
+          </div>
+          <div class="why-column why-after">
+            <div class="t-caption" style="text-align:center;margin-bottom:8px;color:var(--green)">After</div>
+            <div class="why-item"><span class="material-symbols-outlined">link</span> Soil-to-plate visibility</div>
+            <div class="why-item"><span class="material-symbols-outlined">sync</span> Real-time feedback loops</div>
+            <div class="why-item"><span class="material-symbols-outlined">hub</span> Unified food intelligence</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 08 — TECH STACK ========== -->
+    <section class="slide" data-slide="7">
+      <div class="slide__inner" style="text-align:center">
+        <div class="label ani" data-delay="0">
+          <span class="material-symbols-outlined">code</span>
+          Under the Hood
+        </div>
+        <h2 class="t-headline ani" data-delay="100">Technology Stack</h2>
+        <div class="tech-grid">
+          <div class="tech-card ani" data-delay="250">
+            <span class="material-symbols-outlined">model_training</span>
+            <h3>Machine Learning</h3>
+            <p>Neural networks for photosynthetic efficiency &amp; yield prediction</p>
+          </div>
+          <div class="tech-card ani" data-delay="350">
+            <span class="material-symbols-outlined">query_stats</span>
+            <h3>Data Analytics</h3>
+            <p>High-dimensional soil telemetry via real-time streams</p>
+          </div>
+          <div class="tech-card ani" data-delay="450">
+            <span class="material-symbols-outlined">recommend</span>
+            <h3>Recommendation</h3>
+            <p>Context-aware nutrient delivery &amp; irrigation timing</p>
+          </div>
+          <div class="tech-card ani" data-delay="550">
+            <span class="material-symbols-outlined">chat</span>
+            <h3>NLP</h3>
+            <p>Processing legacy agricultural archives &amp; journals</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 09 — IMPACT ========== -->
+    <section class="slide" data-slide="8">
+      <div class="slide__inner" style="text-align:center">
+        <div class="label ani" data-delay="0">
+          <span class="material-symbols-outlined">trending_up</span>
+          Measurable Outcomes
+        </div>
+        <h2 class="t-headline ani" data-delay="100">Sustainable Impact</h2>
+        <div class="impact-cols">
+          <div class="impact-col ani" data-delay="250">
+            <div class="impact-col__header">
+              <div class="icon-circle icon-circle--green"><span class="material-symbols-outlined">favorite</span></div>
+              <h3>Healthcare</h3>
+            </div>
+            <ul class="impact-list">
+              <li><span class="material-symbols-outlined">check_circle</span> 34% more bio-available nutrients</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Reduced nitrate exposure</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Community health integration</li>
+            </ul>
+          </div>
+          <div class="impact-col ani" data-delay="400">
+            <div class="impact-col__header">
+              <div class="icon-circle icon-circle--blue"><span class="material-symbols-outlined">grass</span></div>
+              <h3>Agriculture</h3>
+            </div>
+            <ul class="impact-list">
+              <li><span class="material-symbols-outlined">check_circle</span> 92% water conservation</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Local biodiversity restored</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Zero-waste harvest protocols</li>
+            </ul>
+          </div>
+          <div class="impact-col ani" data-delay="550">
+            <div class="impact-col__header">
+              <div class="icon-circle icon-circle--brown"><span class="material-symbols-outlined">payments</span></div>
+              <h3>Economic</h3>
+            </div>
+            <ul class="impact-list">
+              <li><span class="material-symbols-outlined">check_circle</span> 15% less operational overhead</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Direct-to-consumer value chain</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Micro-enterprise growth</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 10 — FUTURE VISION ========== -->
+    <section class="slide" data-slide="9">
+      <div class="slide__inner" style="text-align:center">
+        <div class="label ani" data-delay="0">
+          <span class="material-symbols-outlined">visibility</span>
+          Looking Ahead
+        </div>
+        <h2 class="t-headline ani" data-delay="100">Future Vision</h2>
+        <p class="t-body ani" data-delay="200" style="max-width:500px;margin:12px auto 0">
+          Building a nutrition-secure future for all.
+        </p>
+        <div class="future-grid">
+          <div class="future-card ani" data-delay="300">
+            <div class="icon-circle icon-circle--green icon-circle--lg"><span
+                class="material-symbols-outlined">rocket_launch</span></div>
+            <h3>Scalable</h3>
+            <p>Modular API integration for existing ag-tech. From vertical farms to global cooperatives.</p>
+          </div>
+          <div class="future-card ani" data-delay="420">
+            <div class="icon-circle icon-circle--blue icon-circle--lg"><span
+                class="material-symbols-outlined">park</span></div>
+            <h3>Sustainable</h3>
+            <p>Restoring topsoil health, preserving water tables, eliminating synthetic dependencies.</p>
+          </div>
+          <div class="future-card ani" data-delay="540">
+            <div class="icon-circle icon-circle--brown icon-circle--lg"><span
+                class="material-symbols-outlined">groups</span></div>
+            <h3>Collaborative</h3>
+            <p>Bridging policymakers, agronomists, and local farmers with unified data language.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 11 — TEAM ========== -->
+    <section class="slide" data-slide="10">
+      <div class="slide__inner" style="text-align:center">
+        <div class="label ani" data-delay="0">
+          <span class="material-symbols-outlined">groups</span>
+          Our People
+        </div>
+        <h2 class="t-headline ani" data-delay="100">Meet the Team</h2>
+        <div class="team-grid">
+          <div class="team-member ani" data-delay="250">
+            <div class="team-avatar team-avatar--1">
+              <img src="aadi.jpg" alt="Aadi Sharma" class="team-photo">
+              <span class="team-initials">AS</span>
+            </div>
+            <h3>Aadi Sharma</h3>
+            <div class="team-member__role">Chief Agronomist</div>
+          </div>
+          <div class="team-member ani" data-delay="380">
+            <div class="team-avatar team-avatar--2">
+              <img src="poojitha.jpg" alt="Poojitha p" class="team-photo">
+              <span class="team-initials">Pp</span>
+            </div>
+            <h3>Poojitha</h3>
+            <div class="team-member__role">AI Architect</div>
+          </div>
+          <div class="team-member ani" data-delay="510">
+            <div class="team-avatar team-avatar--3">
+              <img src="sasha.jpg" alt="Sasha Santosh" class="team-photo">
+              <span class="team-initials">SS</span>
+            </div>
+            <h3>Sasha Santosh</h3>
+            <div class="team-member__role">Systems Strategist</div>
+          </div>
+          <div class="team-member ani" data-delay="640">
+            <div class="team-avatar team-avatar--4">
+              <img src="shreyashree.jpg" alt="Shreyashree Roy" class="team-photo">
+              <span class="team-initials">SR</span>
+            </div>
+            <h3>Shreyashree Roy</h3>
+            <div class="team-member__role">Creative Director</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SLIDE 12 — THANK YOU ========== -->
+    <section class="slide" data-slide="11">
+      <div class="slide__inner">
+        <div class="thankyou">
+          <h2 class="t-display ani" data-delay="100">Thank You</h2>
+          <p class="thankyou__sub ani" data-delay="300">
+            Your journey into editorial agricultural intelligence starts here.
+          </p>
+          <div class="thankyou__illustration ani" data-delay="500" data-anim="scale">
+            <span class="material-symbols-outlined">park</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Navigation Dots -->
+  <nav class="slide-nav" id="slideNav" aria-label="Slide navigation"></nav>
+
+  <!-- Slide Counter -->
+  <div class="slide-counter" id="slideCounter">
+    <span class="slide-counter__current">01</span> / 12
+  </div>
+
+  <!-- Keyboard Hint -->
+  <div class="key-hint" id="keyHint">
+    <span class="key-hint__key">↑</span>
+    <span class="key-hint__key">↓</span>
+    or scroll to navigate
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
