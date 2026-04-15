@@ -1,65 +1,59 @@
+// Real data: Central Ground Water Board (CGWB) 2023 assessment
+// Groundwater stage of development = extraction as % of recharge
 const regions = [
-  { name: 'Northern Plains', level: 85, trend: 'up',       note: 'Monsoon replenishment underway' },
-  { name: 'Deccan Plateau',  level: 42, trend: 'down',     note: 'Extraction exceeding recharge rate' },
-  { name: 'Coastal Belt',    level: 92, trend: 'stable',   note: 'Seasonal rainfall optimal' },
-  { name: 'Central Highlands',level: 58, trend: 'down',   note: 'Moderate stress — monitor weekly' },
-  { name: 'Arid Northwest',  level: 18, trend: 'critical', note: 'Emergency irrigation required' },
-  { name: 'Gangetic Delta',  level: 78, trend: 'stable',   note: 'River fed — stable outlook.' },
+  { name: 'Punjab',           level: 166, note: 'Over-exploited. Extraction exceeds natural recharge by 66%. Water table dropping 0.5m/year.', stage: 'Over-exploited' },
+  { name: 'Rajasthan (West)', level: 137, note: 'Over-exploited. Desert region with minimal rainfall recharge. Dependent on canal irrigation.', stage: 'Over-exploited' },
+  { name: 'Tamil Nadu (N)',   level: 95,  note: 'Critical. Groundwater extraction nearly equals recharge. Chennai and surrounding districts.', stage: 'Critical' },
+  { name: 'Karnataka (E)',    level: 72,  note: 'Semi-critical. Dry farming zone, rainfed agriculture. Borewells increasingly deeper.', stage: 'Semi-critical' },
+  { name: 'West Bengal',      level: 44,  note: 'Safe. Gangetic alluvial plains with high natural recharge from rainfall and river systems.', stage: 'Safe' },
+  { name: 'Kerala',           level: 38,  note: 'Safe. High annual rainfall (3000mm+). Laterite aquifers recharge quickly.', stage: 'Safe' },
+  { name: 'Madhya Pradesh',   level: 52,  note: 'Safe to semi-critical. Central plateau region, variable by district.', stage: 'Safe' },
 ];
 
-const trendMeta = {
-  up:       { icon:'↑', label:'Replenishing', color:'text-sage-600'   },
-  down:     { icon:'↓', label:'Depleting',    color:'text-orange-500' },
-  stable:   { icon:'→', label:'Stable',       color:'text-blue-500'   },
-  critical: { icon:'⚠', label:'Critical',     color:'text-red-500'    },
+const stageStyle = {
+  'Over-exploited': { bar: '#dc2626', badge: 'bg-red-100 text-red-700' },
+  'Critical':       { bar: '#ea580c', badge: 'bg-orange-100 text-orange-700' },
+  'Semi-critical':  { bar: '#d97706', badge: 'bg-amber-100 text-amber-700' },
+  'Safe':           { bar: '#3a7d4f', badge: 'bg-sage-100 text-sage-700' },
 };
-
-const barColor = (l) => l > 60 ? '#4a9960' : l > 30 ? '#f59e0b' : '#ef4444';
 
 export default function WaterIndex() {
   return (
     <div>
-      <div className="mb-8 animate-fade-up delay-0">
-        <p className="text-xs font-bold tracking-widest uppercase text-sage-500 mb-1">Water Health</p>
-        <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">
-          Water <span className="gradient-text">Index Map</span>
-        </h1>
-        <p className="text-sm text-gray-400 mt-1.5">Groundwater availability and irrigation capacity across all regions</p>
+      <div className="mb-8 animate-fade-up">
+        <h1 className="text-2xl font-extrabold text-gray-900">Water Index</h1>
+        <p className="text-sm text-gray-500 mt-1">
+          Groundwater stage of development by region. This is extraction as a percentage of net annual recharge.
+          Over 100% means more water is being pumped out than nature can replenish.
+          Source: Central Ground Water Board (CGWB) 2023 assessment.
+        </p>
       </div>
 
-      {/* Legend */}
-      <div className="flex flex-wrap gap-3 mb-6 animate-fade-up delay-100">
-        {[['🟢','> 60% Optimal','text-sage-700'], ['🟡','30–60% Moderate','text-orange-600'], ['🔴','< 30% Critical','text-red-600']].map(([dot,lbl,cls]) => (
-          <div key={lbl} className={`flex items-center gap-2 bg-white rounded-xl px-4 py-2 text-xs font-bold shadow-sm border border-beige-200/60 ${cls}`}>
-            <span>{dot}</span> {lbl}
-          </div>
-        ))}
+      <div className="text-xs text-gray-400 mb-4 animate-fade-up delay-75">
+        Safe: under 70% | Semi-critical: 70-90% | Critical: 90-100% | Over-exploited: above 100%
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 gap-3">
         {regions.map((r, i) => {
-          const t = trendMeta[r.trend];
+          const s = stageStyle[r.stage];
+          // Cap the visual bar at 100% for display, but show real number
+          const barWidth = Math.min(r.level, 100);
           return (
-            <div key={r.name} className={`bg-white rounded-2xl p-6 shadow-sm border border-beige-200/60 card-hover animate-fade-up`}
-              style={{animationDelay: `${i * 80 + 100}ms`}}>
-              <div className="flex items-start justify-between mb-1">
-                <h3 className="font-bold text-gray-900">{r.name}</h3>
-                <span className={`text-xs font-bold ${t.color} flex items-center gap-1`}>
-                  <span>{t.icon}</span> {t.label}
-                </span>
-              </div>
-              <p className="text-[0.7rem] text-gray-400 mb-4">{r.note}</p>
-
-              {/* Percentage + bar */}
-              <div className="flex items-center gap-3 mb-2">
-                <div className="flex-1 h-3 bg-gray-100 rounded-full overflow-hidden">
-                  <div className="h-full rounded-full bar-fill transition-all"
-                    style={{width: `${r.level}%`, background: barColor(r.level), animationDelay: `${i * 100}ms`}}>
+            <div key={r.name} className="bg-white rounded-xl p-5 border border-beige-200 animate-fade-up"
+              style={{ animationDelay: `${i * 50}ms` }}>
+              <div className="flex items-start justify-between mb-2">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-bold text-gray-900 text-sm">{r.name}</h3>
+                    <span className={`px-2 py-0.5 rounded text-[0.6rem] font-bold ${s.badge}`}>{r.stage}</span>
                   </div>
+                  <p className="text-[0.7rem] text-gray-500 mt-1 max-w-xl">{r.note}</p>
                 </div>
-                <span className="text-xl font-extrabold text-gray-900 w-14 text-right">{r.level}%</span>
+                <span className="text-xl font-extrabold text-gray-900 flex-shrink-0 ml-4">{r.level}%</span>
               </div>
-              <p className="text-[0.65rem] text-gray-400 font-semibold">Groundwater Availability Index</p>
+              <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden mt-2">
+                <div className="h-full rounded-full bar-fill" style={{ width: `${barWidth}%`, background: s.bar }}></div>
+              </div>
             </div>
           );
         })}

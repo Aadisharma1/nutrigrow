@@ -3,55 +3,36 @@ import Charts from './Charts';
 
 export default function ResultsPanel({ results }) {
   if (!results) return null;
-
   const { top, all } = results;
 
   return (
-    <div className="animate-fade-in">
-      {/* Stats Row */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-7">
-        <StatMini value={all.length} label="Crops Analyzed" change="Full database" />
-        <StatMini value={top[0]?.score || 0} label="Top Match Score" change="High confidence" />
-        <StatMini value={top[0]?.yield || 0} label="Est. Yield (t/ha)" change="Best pick" />
-        <StatMini value={top[0]?.demand || '—'} label="Market Demand" change="Current season" />
+    <div className="animate-fade-up">
+      {/* Stats */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+        <StatMini value={all.length} label="Crops scored" />
+        <StatMini value={top[0]?.score || 0} label="Best score" />
+        <StatMini value={`${top[0]?.yield || 0} t/ha`} label="Top predicted yield" />
+        <StatMini value={top[0]?.demand || '—'} label="Market demand" />
       </div>
 
-      {/* Section Header */}
-      <div className="flex items-center justify-between mb-5">
-        <h2 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-          🌱 Top 3 Recommendations
-        </h2>
-        <span className="text-[0.68rem] font-semibold px-2.5 py-1 rounded-full bg-sage-100 text-sage-700">
-          Scored & Ranked
-        </span>
-      </div>
-
-      {/* Crop Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-7">
-        {top.map((crop, i) => (
-          <RecommendationCard key={crop.name} crop={crop} index={i} />
-        ))}
+      {/* Cards */}
+      <h2 className="text-sm font-bold text-gray-900 mb-3">Top 3 recommendations</h2>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        {top.map((crop, i) => <RecommendationCard key={crop.name} crop={crop} index={i} />)}
       </div>
 
       {/* Charts */}
-      <div className="flex items-center gap-2 mb-5">
-        <h2 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-          📊 Analytics & Insights
-        </h2>
-      </div>
+      <h2 className="text-sm font-bold text-gray-900 mb-3">Score and yield comparison</h2>
       <Charts results={results} />
     </div>
   );
 }
 
-function StatMini({ value, label, change }) {
+function StatMini({ value, label }) {
   return (
-    <div className="bg-white rounded-2xl shadow-sm p-5">
-      <div className="text-2xl font-extrabold text-sage-700 leading-none">{value}</div>
-      <div className="text-[0.7rem] text-gray-400 mt-1 font-medium">{label}</div>
-      <div className="text-[0.65rem] text-sage-600 font-semibold mt-1.5 flex items-center gap-1">
-        <span>↑</span> {change}
-      </div>
+    <div className="bg-white rounded-xl border border-beige-200 p-4">
+      <div className="text-lg font-extrabold text-gray-900">{value}</div>
+      <div className="text-[0.7rem] text-gray-400 mt-0.5">{label}</div>
     </div>
   );
 }

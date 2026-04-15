@@ -1,60 +1,58 @@
-import { nutrientLabel, demandColor } from '../utils/mlModel';
+import { nutrientLabel } from '../utils/mlModel';
 
 export default function RecommendationCard({ crop, index }) {
   return (
-    <div
-      className="bg-white rounded-2xl shadow-md p-6 relative overflow-hidden hover:shadow-lg transition-all duration-300 animate-fade-in"
-      style={{ animationDelay: `${index * 150}ms` }}
-    >
-      {/* Rank Badge */}
-      <div className={`absolute top-4 right-4 w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold
-        ${crop.rank === 1
-          ? 'bg-gradient-to-br from-sage-500 to-sage-400 text-white'
-          : 'bg-sage-100 text-sage-700'
+    <div className="bg-white rounded-xl border border-beige-200 p-5 animate-fade-up"
+      style={{ animationDelay: `${index * 100}ms` }}>
+      {/* Rank */}
+      <div className="flex items-start justify-between mb-3">
+        <div>
+          <h3 className="text-base font-extrabold text-gray-900">{crop.name}</h3>
+          <div className="text-xs text-gray-500 mt-0.5">Score: {crop.score} / 12</div>
+        </div>
+        <span className={`w-6 h-6 rounded flex items-center justify-center text-xs font-bold ${
+          crop.rank === 1 ? 'bg-sage-700 text-white' : 'bg-beige-100 text-gray-600'
         }`}>
-        #{crop.rank}
+          {crop.rank}
+        </span>
       </div>
 
-      {/* Icon + Name */}
-      <div className="w-12 h-12 rounded-2xl bg-sage-100 flex items-center justify-center text-2xl mb-4">
-        {crop.emoji}
-      </div>
-      <h3 className="text-lg font-extrabold text-gray-900 mb-1">{crop.name}</h3>
-      <p className="text-xs font-semibold text-sage-600 mb-4">Score: {crop.score} / 12</p>
-
-      {/* Explainability — Scoring Breakdown */}
-      <div className="space-y-1.5 mb-4">
-        {crop.reasons.map((r, i) => (
-          <div key={i} className="flex items-center gap-2 text-xs text-gray-500">
-            <span className="text-sage-500">✓</span>
-            <span>{r.text}</span>
-            <span className="ml-auto text-sage-600 font-bold">+{r.points}</span>
+      {/* Scoring breakdown — the "why" */}
+      <div className="mb-3 p-3 rounded-lg bg-beige-50 border border-beige-200">
+        <div className="text-[0.6rem] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Why this was recommended</div>
+        {crop.reasons.length > 0 ? (
+          <div className="flex flex-col gap-1">
+            {crop.reasons.map((r, i) => (
+              <div key={i} className="flex items-center justify-between text-xs">
+                <span className="text-gray-600">{r.text}</span>
+                <span className="font-bold text-sage-700">+{r.points}</span>
+              </div>
+            ))}
           </div>
-        ))}
-        {crop.reasons.length === 0 && (
-          <div className="text-xs text-gray-400 italic">No direct matches</div>
+        ) : (
+          <div className="text-xs text-gray-400">No direct matches for your inputs</div>
         )}
       </div>
 
       {/* Tags */}
-      <div className="flex flex-wrap gap-1.5 mb-4">
-        <span className="text-[0.65rem] font-semibold px-2 py-0.5 rounded-full bg-sage-100 text-sage-700">
+      <div className="flex flex-wrap gap-1.5 mb-3">
+        <span className="text-[0.65rem] font-medium px-2 py-0.5 rounded bg-sage-50 text-sage-700 border border-sage-200">
           {nutrientLabel(crop.nutrient)}
         </span>
-        <span className={`text-[0.65rem] font-semibold px-2 py-0.5 rounded-full ${demandColor(crop.demand)}`}>
-          {crop.demand} Demand
+        <span className={`text-[0.65rem] font-medium px-2 py-0.5 rounded border ${
+          crop.demand === 'High' ? 'bg-sage-50 text-sage-700 border-sage-200' : 'bg-beige-50 text-earth-500 border-beige-200'
+        }`}>
+          {crop.demand} demand
         </span>
-        <span className="text-[0.65rem] font-semibold px-2 py-0.5 rounded-full bg-beige-200 text-gray-600">
+        <span className="text-[0.65rem] font-medium px-2 py-0.5 rounded bg-beige-50 text-gray-600 border border-beige-200">
           {crop.season === 'kharif' ? 'Kharif' : 'Rabi'}
         </span>
       </div>
 
       {/* Yield */}
-      <div className="flex items-center gap-3 bg-beige-50 rounded-xl p-3">
-        <span className="text-xl font-extrabold text-sage-700">{crop.yield}</span>
-        <div className="text-[0.68rem] text-gray-400 leading-tight">
-          tons/hectare<br/>estimated yield
-        </div>
+      <div className="flex items-baseline gap-2 p-3 rounded-lg bg-beige-50 border border-beige-200">
+        <span className="text-lg font-extrabold text-sage-700">{crop.yield}</span>
+        <span className="text-[0.7rem] text-gray-400">tonnes/hectare (predicted)</span>
       </div>
     </div>
   );
