@@ -87,10 +87,9 @@ export default function Settings() {
           <p className="text-xs text-gray-400 mb-3">These are the APIs that would make this a production system. None are required to run the prototype.</p>
           <div className="flex flex-col gap-2">
             {[
-              { name: 'OpenWeatherMap', what: 'Real-time temperature, rainfall, humidity for crop planning', status: 'Not connected' },
+              { name: 'Open-Meteo', what: 'Free, no-key API for historical and forecast agrometeorology/weather', status: 'Not connected' },
               { name: 'Google Maps', what: 'Location visualization and district-level mapping', status: 'Not connected' },
-              { name: 'India Soil Health Card', what: 'Real NPK/pH readings from government soil testing labs', status: 'Not connected' },
-              { name: 'IMD Rainfall API', what: 'Historical and forecast rainfall data from India Met Dept', status: 'Not connected' },
+              { name: 'India Soil Health Card', what: 'Real NPK/pH readings from government soil testing labs', status: 'Not connected' }
             ].map(api => (
               <div key={api.name} className="flex items-center justify-between p-3 rounded-lg bg-beige-50 border border-beige-200">
                 <div>
